@@ -16,3 +16,9 @@ dist/
 *.csv
 .env
 lab/lab.env
+
+# Local notes and Claude Code files a developer keeps beside the tree: never in an image
+/STATUS.md
+/CLAUDE.local.md
+/local-notes/
+/.claude/
