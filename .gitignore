@@ -26,3 +26,9 @@ wheels/
 
 # The lab's settings on this machine (lab/lab.env.example): never committed.
 lab/lab.env
+
+# Local notes and status files a developer keeps beside the tree; never committed
+/STATUS.md
+/CLAUDE.local.md
+/local-notes/
+.claude/settings.local.json
