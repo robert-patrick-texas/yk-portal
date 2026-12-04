@@ -31,7 +31,7 @@ for root:
 
 ```bash
 sudo apt install python3 libpq5 curl
-curl -LsSf https://astral.sh/uv/0.13.1/install.sh | sudo env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
+curl -LsSf https://astral.sh/uv/0.13.12/install.sh | sudo env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
 ```
 
 uv installs the locked dependencies only; the system's Python, so Ubuntu's

@@ -61,7 +61,7 @@ uv run --only-group pages python -m http.server -d _site   # http://localhost:80
 - Ubuntu 26.04 LTS; the package is for amd64
 - Python 3.14.4 or newer
 - [uv](https://docs.astral.sh/uv/) 0.13.1 or newer, except to install the package
-- for PostgreSQL: PostgreSQL 14 or newer (tested with 18), and `libpq5`
+- for PostgreSQL: PostgreSQL 15 or newer (tested with 18), and `libpq5`
   (used by `psycopg`)
 
 ## Development

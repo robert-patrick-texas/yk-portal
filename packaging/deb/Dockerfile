@@ -8,7 +8,7 @@
 
 FROM ubuntu:26.04 AS build
 
-ARG UV_VERSION=0.13.1
+ARG UV_VERSION=0.13.12
 ARG DEB_REVISION=1
 
 RUN apt-get update \
