@@ -4,6 +4,17 @@ What changed in each yk-portal release. Versions follow
 [Semantic Versioning](https://semver.org/); the release workflow takes each
 release's notes from its section here.
 
+## Unreleased
+
+- Django 6.1 (6.1.4) replaces the 5.2 long-term-support release, and every
+  other dependency moves to its newest release, among them cryptography
+  51.0.0, gunicorn 27.0.1 and psycopg 3.3.9. With PostgreSQL, yk-portal now
+  needs PostgreSQL 15 or newer; it was 14.
+- Held back: PostgreSQL stays at 18, Ubuntu 26.04's, in the tests, the
+  release check and the lab. PostgreSQL 19 is released, but Ubuntu 26.04
+  doesn't package it.
+- The deployment guide and the build images install uv 0.13.12.
+
 ## 1.0.0 - 2026-10-19
 
 The first release. It meets the planning document's definition of a complete

@@ -17,7 +17,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC
 from pathlib import Path
-from typing import Any, BinaryIO
+from typing import Any, BinaryIO, cast
 
 from django.db import DataError, IntegrityError, connection
 from django.db.migrations.executor import MigrationExecutor
@@ -385,7 +385,8 @@ def _insert(model: type[Model], rows: list[data.Row]) -> None:
         return
     fields = data.fields(model)
     quote = connection.ops.quote_name
-    columns = ", ".join(quote(f.column) for f in fields)
+    # A concrete field always has a column; django-stubs 6.1 types it str | None.
+    columns = ", ".join(quote(cast(str, f.column)) for f in fields)
     placeholders = ", ".join(["%s"] * len(fields))
     sql = f"INSERT INTO {quote(data.table(model))} ({columns}) VALUES ({placeholders})"  # noqa: S608 - a model's table and columns
     params = [[_prepare(f, value) for f, value in zip(fields, row, strict=True)] for row in rows]

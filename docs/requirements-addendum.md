@@ -467,7 +467,7 @@ Decides spec §50 items 1 to 4.
 | Operating system | Ubuntu 26.04 LTS |
 | Python | 3.14.4 or newer (`requires-python = ">=3.14.4"`) |
 | Project and environment tool | uv 0.13.1 or newer (`[tool.uv] required-version = ">=0.13.1"`); no pip |
-| Web framework | Django, long-term-support release: 5.2 (`django>=5.2.18,<5.3`, security fixes until April 2028). Move to the next LTS (6.2) in a later release. |
+| Web framework | Django, the newest release: 6.1 (`django>=6.1.4,<6.2`), since 2026-12-03 (user's decision: every dependency at its newest release). Until then the long-term-support release, 5.2. The cost: 5.2 has security fixes until April 2028, and 6.1 is not a long-term-support release, so yk-portal now follows each Django release; 6.1 needs PostgreSQL 15 or newer, where 5.2 took 14. |
 | Pages | Server-rendered Django templates (no single-page app) |
 | Data access | Django ORM and migrations, the same migrations for SQLite and PostgreSQL; psycopg 3 for PostgreSQL |
 | Password hashing | Argon2id through Django's Argon2 hasher (argon2-cffi); SHA-512 crypt through the system's libxcrypt (section 2.4) |
@@ -592,7 +592,7 @@ live connector (section 11) carries removals.
 | 2026-10-16 | Lockout reaching Radiator waits for the live connector (interim rule in 6.3) | 6.3, 11 |
 | 2026-10-16 | Counter sync from Radiator is part of the importer | 7.5 |
 | 2026-10-16 | The SHA-512 hash is not additionally encrypted | 2.7 |
-| 2026-10-16 | Python 3.14.4+, uv 0.13.1+, Django LTS, server-rendered pages | 10 |
+| 2026-10-16 | Python 3.14.4+, uv 0.13.1+, Django LTS (the newest Django release since 2026-12-03), server-rendered pages | 10 |
 | 2026-10-16 | The web login tolerates `password:OTP`; password + OTP stays the standard form | 2.9 |
 | 2026-10-16 | PROVISIONING accounts lock after consecutive failed logins reach the limit | 2.10 |
 | 2026-10-16 | Unlocking an account that still has a temporary password returns it to PROVISIONING | 2.10 |
@@ -654,6 +654,8 @@ live connector (section 11) carries removals.
 | 2026-10-19 | Releases are built and published by GitHub Actions from a tag, with `SHA256SUMS` and a signed build provenance attestation | 21.6 |
 | 2026-10-19 | `deploy/install` stays, for installing from source; the two refuse to go over each other | 21.2 |
 | 2026-10-19 | The package: amd64 only; psycopg's C implementation always included; a purge keeps the master key, the database and the backups; no apt repository yet | 21.3, 21.5 |
+| 2026-12-03 | Django 6.1, the newest release, replaces the 5.2 LTS: every dependency moves to its newest release at each yk-portal release. It gives up 5.2's security fixes until April 2028 and needs PostgreSQL 15 or newer | 10, 18.1 |
+| 2026-12-03 | PostgreSQL is held at 18, Ubuntu 26.04's, in the tests, the release check and the lab, though 19 is released: Ubuntu 26.04 doesn't package 19 | 18.1 |
 
 ---
 
@@ -803,8 +805,10 @@ names: mistakes happen, and attempts at unknown usernames must be visible.
 Adds to spec §4.3, §30, §36, §44.6 and §48 (spec Phase 8).
 
 18.1 SQLite and PostgreSQL run the same code, models and migrations. Django
-5.2 supports PostgreSQL 14 and newer; yk-portal is tested with 18, Ubuntu
-26.04's, and with Ubuntu's SQLite (3.46).
+6.1 supports PostgreSQL 15 and newer; yk-portal is tested with 18, Ubuntu
+26.04's, and with Ubuntu's SQLite (3.46). PostgreSQL is held at 18 (user's
+decision, 2026-12-03): 19 is released, but Ubuntu 26.04 doesn't package it,
+so the tests, the release check and the lab stay on 18.
 
 18.2 PostgreSQL setup (docs/deployment.md, "PostgreSQL"):
 

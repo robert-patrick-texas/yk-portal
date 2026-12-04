@@ -10,10 +10,10 @@ authors = [
 requires-python = ">=3.14.4"
 dependencies = [
     "argon2-cffi>=25.1.0",
-    "cryptography>=50.0.2",
-    "django>=5.2.18,<5.3",
-    "gunicorn>=26.2.0",
-    "psycopg>=3.3.6",
+    "cryptography>=51.0.0",
+    "django>=6.1.4,<6.2",
+    "gunicorn>=27.0.1",
+    "psycopg>=3.3.9",
     "whitenoise>=6.12.0",
 ]
 
@@ -22,7 +22,7 @@ yk-portal = "yk_portal:main"
 
 [project.optional-dependencies]
 postgresql-c = [
-    "psycopg[c]>=3.3.6",
+    "psycopg[c]>=3.3.9",
 ]
 
 [build-system]
@@ -32,15 +32,15 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     { include-group = "pages" },
-    "django-stubs>=5.2,<5.3",
-    "pytest>=9.1.1",
+    "django-stubs>=6.1,<6.2",
+    "pytest>=9.2.0",
     "pytest-django>=4.14.0",
-    "ruff>=0.17.1",
-    "ty>=0.0.88",
+    "ruff>=0.17.6",
+    "ty>=1.1.0",
 ]
 pages = [
-    "markdown-it-py>=4.2.0",
-    "mdit-py-plugins>=0.6.1",
+    "markdown-it-py>=4.3.0",
+    "mdit-py-plugins>=0.7.0",
 ]
 
 [tool.uv]
