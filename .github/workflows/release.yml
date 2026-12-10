@@ -132,9 +132,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=${GITHUB_REF_NAME#v}
+          # The second awk joins the lines of each paragraph and list item:
+          # GitHub shows each newline in release notes as a line break.
           awk -v version="$version" '
             /^## / { inside = ($2 == version); next }
-            inside' CHANGELOG.md > notes.md
+            inside' CHANGELOG.md | awk '
+            function flush() { if (buf != "") print buf; buf = "" }
+            /^ *```/ { flush(); print; fence = !fence; next }
+            fence { print; next }
+            /^ *$/ || /^#/ || /^ *\|/ { flush(); print; next }
+            /^ *([-*+]|[0-9]+[.)]) / { flush(); buf = $0; next }
+            buf == "" { buf = $0; next }
+            { sub(/^ +/, ""); buf = buf " " $0 }
+            END { flush() }' > notes.md
           grep -q . notes.md || { echo "CHANGELOG.md has no section ## $version"; exit 1; }
           gh release create "$GITHUB_REF_NAME" dist/*.deb dist/SHA256SUMS \
             --verify-tag --title "yk-portal $version" --notes-file notes.md
