@@ -54,13 +54,16 @@ if find "$PREFIX" -name '*.so*' -type f -exec ldd {} + 2> /dev/null | grep 'not 
     die "a compiled module needs a library that isn't there"
 fi
 
-staging=$(mktemp -d)
+# Each remove names the fixed prefix, so an empty variable can't send it elsewhere.
+staging=$(mktemp -d /tmp/yk-portal-deb.XXXXXX)
+id=${staging#/tmp/yk-portal-deb.}
 chmod 0755 "$staging"
-trap 'rm -rf "$staging"' EXIT
+trap 'rm -rf "/tmp/yk-portal-deb.${id:?}"' EXIT
 mkdir -p "$staging/opt" "$staging/usr/bin" "$staging/DEBIAN"
 cp -a "$PREFIX" "$staging/opt/"
 # uv's files for a project environment, and the activation scripts: not for a service.
-rm -f "$staging$PREFIX"/{.gitignore,.lock,CACHEDIR.TAG} "$staging$PREFIX"/bin/{activate*,*.bat}
+rm -f "/tmp/yk-portal-deb.${id:?}${PREFIX:?}"/{.gitignore,.lock,CACHEDIR.TAG} \
+    "/tmp/yk-portal-deb.${id:?}${PREFIX:?}"/bin/{activate*,*.bat}
 find "$staging$PREFIX" -name '*.so' -type f \
     -exec strip --strip-unneeded --remove-section=.comment --remove-section=.note {} +
 ln -s "$PREFIX/bin/$APP" "$staging/usr/bin/$APP"
