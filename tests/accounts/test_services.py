@@ -304,7 +304,9 @@ def test_set_temporary_password(actor):
     assert not check_web_password(account.temporary_password, user.temporary_password_hash)
     assert user.failed_login_count == 0
     audit = AuditEvent.objects.get(event_type=EventType.TEMPORARY_PASSWORD_SET)
-    assert audit.details == {"expires_at": user.temporary_password_expires_at.isoformat()}
+    expires_at = user.temporary_password_expires_at
+    assert expires_at is not None
+    assert audit.details == {"expires_at": expires_at.isoformat()}
 
 
 def test_temporary_passwords_differ(actor):

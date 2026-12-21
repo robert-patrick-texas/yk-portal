@@ -8,7 +8,7 @@
 
 FROM ubuntu:26.04 AS build
 
-ARG UV_VERSION=0.13.12
+ARG UV_VERSION=0.14.0
 ARG DEB_REVISION=1
 
 # apt's and uv's downloads stay in Docker's cache between builds, as in

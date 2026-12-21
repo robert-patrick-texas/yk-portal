@@ -8,16 +8,16 @@ release's notes from its section here.
 
 - Django 6.1 (6.1.4) replaces the 5.2 long-term-support release, and every
   other dependency moves to its newest release, among them cryptography
-  51.0.0, gunicorn 27.0.1 and psycopg 3.3.9. With PostgreSQL, yk-portal now
+  51.0.1, gunicorn 27.0.1 and psycopg 3.3.10. With PostgreSQL, yk-portal now
   needs PostgreSQL 15 or newer; it was 14.
 - PostgreSQL 19: the release check and the lab run it (the `postgres:19`
   image), and the tests pass on it. yk-portal still needs PostgreSQL 15 or
   newer.
-- The deployment guide and the build images install uv 0.13.12.
-- The lab and the package build keep apt's and uv's downloads, and
-  psycopg's C build, in Docker's build cache between builds. A lab build
-  after a change took about 6 s instead of 8 s, and 6 s instead of 38 s
-  with PostgreSQL's C implementation (one host, 2026-12-20).
+- The deployment guide and the build images install uv 0.14.0.
+- The lab and the package build keep apt's and uv's downloads, and psycopg's
+  C build, in Docker's build cache between builds. A lab build after a
+  change took about 6 s instead of 8 s, and 6 s instead of 38 s with
+  PostgreSQL's C implementation (one host, 2026-12-20).
 
 ## 1.0.0 - 2026-10-19
 

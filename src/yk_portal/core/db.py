@@ -43,7 +43,9 @@ class CodePoint(Func):
 
     arity = 1
     template = '%(expressions)s COLLATE "C"'  # PostgreSQL's byte order: code points in UTF-8
-    output_field = TextField()
+
+    def __init__(self, expression: Any, **extra: Any) -> None:
+        super().__init__(expression, output_field=TextField(), **extra)
 
     def as_sqlite(self, compiler: Any, connection: Any, **extra_context: Any) -> Any:
         # SQLite's default collation, BINARY, already compares code points.

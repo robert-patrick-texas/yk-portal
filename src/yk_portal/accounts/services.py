@@ -287,16 +287,17 @@ def set_temporary_password(user: User, actor: Actor) -> str:
     """
     temporary = generate_temporary_password()
     temporary_hash = hash_web_password(temporary)
+    expires_at = _temporary_expiry()
     with _account(user, {PROVISIONING}) as account:
         account.temporary_password_hash = temporary_hash
-        account.temporary_password_expires_at = _temporary_expiry()
+        account.temporary_password_expires_at = expires_at
         account.save()
         _clear_failures(account)
         record(
             EventType.TEMPORARY_PASSWORD_SET,
             actor,
             account,
-            details={"expires_at": account.temporary_password_expires_at.isoformat()},
+            details={"expires_at": expires_at.isoformat()},
         )
     return temporary
 
