@@ -14,6 +14,10 @@ release's notes from its section here.
   image), and the tests pass on it. yk-portal still needs PostgreSQL 15 or
   newer.
 - The deployment guide and the build images install uv 0.13.12.
+- The lab and the package build keep apt's and uv's downloads, and
+  psycopg's C build, in Docker's build cache between builds. A lab build
+  after a change took about 6 s instead of 8 s, and 6 s instead of 38 s
+  with PostgreSQL's C implementation (one host, 2026-12-20).
 
 ## 1.0.0 - 2026-10-19
 

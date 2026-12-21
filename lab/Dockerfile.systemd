@@ -3,9 +3,11 @@
 # (lab/lab systemd-check). Never published.
 ARG BASE=yk-portal-lab
 FROM ${BASE}
-RUN apt-get update \
+# apt's lists and downloads in Docker's cache, as in lab/Dockerfile.
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends systemd systemd-sysv \
-    && rm -rf /var/lib/apt/lists/* \
     && if [ ! -e /usr/lib/systemd/system/yk-portal.service ]; then \
         install -m 0644 /usr/local/src/yk-portal/deploy/yk-portal.service /etc/systemd/system/; \
     fi \

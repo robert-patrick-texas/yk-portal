@@ -42,6 +42,11 @@ the master key the first time, migrates, and runs `yk-portal serve` as the
 `yk-portal` account. The audit log's copy goes to the host's journal
 (`journalctl -t yk-portal-audit`).
 
+Docker keeps apt's and uv's downloads, and psycopg's C implementation that
+uv builds, in its build cache between builds (cache mounts, which stay out
+of the images). So a build after a change downloads and compiles only what
+is new. `docker builder prune` removes that cache.
+
 With `--postgresql`, a PostgreSQL container on the same network (the image
 that `POSTGRES_IMAGE` in `lab/lab` names) holds the database, set up as the
 guide sets up PostgreSQL: a role that owns the database, its password in a
