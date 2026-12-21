@@ -43,7 +43,7 @@ upgrade() {
     elif [ -e /etc/$APP/master.key ]; then
         echo "yk-portal: upgraded; yk-portal.service wasn't running: sudo systemctl start yk-portal"
     fi
-    rm -rf $STATE
+    rm -rf /run/yk-portal-package
 }
 
 case "$1" in
@@ -78,7 +78,7 @@ case "$1" in
             systemctl reset-failed $APP.service || true
             systemctl start $APP.service || true
         fi
-        rm -rf $STATE
+        rm -rf /run/yk-portal-package
         ;;
     *)
         echo "postinst called with unknown argument '$1'" >&2

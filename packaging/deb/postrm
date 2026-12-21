@@ -15,8 +15,8 @@ case "$1" in
         ;;
     purge)
         rm -f /etc/yk-portal/config.toml
+        rmdir /etc/yk-portal /var/lib/yk-portal /var/backups/yk-portal 2> /dev/null || true
         for directory in /etc/yk-portal /var/lib/yk-portal /var/backups/yk-portal; do
-            rmdir "$directory" 2> /dev/null || true
             if [ -d "$directory" ]; then
                 echo "yk-portal: kept $directory; remove it once it's no longer needed"
             fi
@@ -27,7 +27,7 @@ case "$1" in
             systemctl reset-failed yk-portal.service || true
             systemctl start yk-portal.service || true
         fi
-        rm -rf $STATE
+        rm -rf /run/yk-portal-package
         ;;
     upgrade | failed-upgrade | disappear) ;;
     *)

@@ -24,7 +24,7 @@ start_again() {
         systemctl reset-failed yk-portal.service || true
         systemctl start yk-portal.service || true
     fi
-    rm -rf $STATE
+    rm -rf /run/yk-portal-package
 }
 
 backup() {
@@ -49,7 +49,7 @@ EOF
 
 case "$1" in
     install)
-        rm -rf $STATE
+        rm -rf /run/yk-portal-package
         if [ -e /opt/yk-portal/releases ] || [ -L /opt/yk-portal/current ]; then
             cat >&2 << 'EOF'
 yk-portal: /opt/yk-portal holds an installation from source (deploy/install).
@@ -59,7 +59,7 @@ EOF
         fi
         ;;
     upgrade)
-        rm -rf $STATE
+        rm -rf /run/yk-portal-package
         mkdir -m 0700 $STATE
         : > $STATE/upgrading
         if [ -d /run/systemd/system ] && systemctl is-active --quiet yk-portal.service; then
