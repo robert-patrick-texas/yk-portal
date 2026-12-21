@@ -19,7 +19,7 @@ Then:
 
 ```bash
 lab/lab up                          # build and start, with SQLite
-lab/lab up --postgresql             # or with PostgreSQL 18 and psycopg's C implementation
+lab/lab up --postgresql             # or with PostgreSQL and psycopg's C implementation
 lab/lab up --deb dist/yk-portal_1.0.0-1_amd64.deb   # or installed from the package
 lab/lab yk-portal bootstrap-admin root
 lab/lab status
@@ -42,9 +42,10 @@ the master key the first time, migrates, and runs `yk-portal serve` as the
 `yk-portal` account. The audit log's copy goes to the host's journal
 (`journalctl -t yk-portal-audit`).
 
-With `--postgresql`, a `postgres:18` container on the same network holds the
-database, set up as the guide sets up PostgreSQL: a role that owns the
-database, its password in a passfile.
+With `--postgresql`, a PostgreSQL container on the same network (the image
+that `POSTGRES_IMAGE` in `lab/lab` names) holds the database, set up as the
+guide sets up PostgreSQL: a role that owns the database, its password in a
+passfile.
 
 `lab/lab systemd-check` builds `lab/Dockerfile.systemd` (the lab image with
 systemd as its init), starts `yk-portal.service` under systemd with its whole

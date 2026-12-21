@@ -28,6 +28,7 @@ cd "$(dirname "$0")/.."
 NAME=yk-portal-lab
 DB=yk-portal-lab-db
 NETWORK=yk-portal-lab
+POSTGRES_IMAGE=postgres:19
 SETTINGS=lab/lab.env
 JOURNAL=/run/systemd/journal/dev-log
 
@@ -103,9 +104,9 @@ up() {
         local password
         password=$(head -c 24 /dev/urandom | base64 | tr -d '/+=')
         # PostgreSQL as the deployment guide sets it up: a role that owns the database.
-        docker pull -q postgres:18 > /dev/null
+        docker pull -q "$POSTGRES_IMAGE" > /dev/null
         docker run -d --name "$DB" --network "$NETWORK" \
-            -e POSTGRES_PASSWORD="$(head -c 24 /dev/urandom | base64)" postgres:18 > /dev/null
+            -e POSTGRES_PASSWORD="$(head -c 24 /dev/urandom | base64)" "$POSTGRES_IMAGE" > /dev/null
         until docker exec "$DB" pg_isready -q -U postgres 2> /dev/null; do sleep 1; done
         sleep 2  # the image restarts the server once after initializing it
         until docker exec "$DB" pg_isready -q -U postgres 2> /dev/null; do sleep 1; done

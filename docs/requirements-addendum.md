@@ -656,6 +656,7 @@ live connector (section 11) carries removals.
 | 2026-10-19 | The package: amd64 only; psycopg's C implementation always included; a purge keeps the master key, the database and the backups; no apt repository yet | 21.3, 21.5 |
 | 2026-12-03 | Django 6.1, the newest release, replaces the 5.2 LTS: every dependency moves to its newest release at each yk-portal release. It gives up 5.2's security fixes until April 2028 and needs PostgreSQL 15 or newer | 10, 18.1 |
 | 2026-12-03 | PostgreSQL is held at 18, Ubuntu 26.04's, in the tests, the release check and the lab, though 19 is released: Ubuntu 26.04 doesn't package 19 | 18.1 |
+| 2026-12-20 | PostgreSQL 19 replaces 18 in the tests, the release check and the lab (the `postgres:19` image in both): every project moves to 19, and the development machine runs 19 from PostgreSQL's own apt repository | 18.1 |
 
 ---
 
@@ -805,10 +806,11 @@ names: mistakes happen, and attempts at unknown usernames must be visible.
 Adds to spec §4.3, §30, §36, §44.6 and §48 (spec Phase 8).
 
 18.1 SQLite and PostgreSQL run the same code, models and migrations. Django
-6.1 supports PostgreSQL 15 and newer; yk-portal is tested with 18, Ubuntu
-26.04's, and with Ubuntu's SQLite (3.46). PostgreSQL is held at 18 (user's
-decision, 2026-12-03): 19 is released, but Ubuntu 26.04 doesn't package it,
-so the tests, the release check and the lab stay on 18.
+6.1 supports PostgreSQL 15 and newer; yk-portal is tested with 19 and with
+Ubuntu's SQLite (3.46). PostgreSQL 19 replaced 18 (user's decision,
+2026-12-20): the tests, the release check and the lab run 19, from
+PostgreSQL's own apt repository or its Docker image, since Ubuntu 26.04
+packages only 18.
 
 18.2 PostgreSQL setup (docs/deployment.md, "PostgreSQL"):
 
@@ -1183,7 +1185,7 @@ once), and yk-portal trusts the network's gateway, where Docker's port
 forwarding connects from. The lab's address and port are the machine's
 own, in `lab/lab.env`, which git ignores (`lab/lab.env.example` has example
 values): the repository names no real server.
-`lab/lab up --postgresql` adds a PostgreSQL 18 container, set up as the guide
+`lab/lab up --postgresql` adds a PostgreSQL container, set up as the guide
 sets PostgreSQL up, and builds psycopg's C implementation. Nothing is kept;
 `lab/lab down` removes it all, and nginx answers 502 at the lab's address
 meanwhile.
@@ -1252,7 +1254,7 @@ release.
 
 21.6 **Releases** (user's decision). A pushed tag `vVERSION` runs
 `.github/workflows/release.yml`: `scripts/check` in an `ubuntu:26.04`
-container with a PostgreSQL 18 service (a role that may create databases,
+container with a PostgreSQL service (a role that may create databases,
 not a superuser); the package built by `packaging/deb/build` in an
 `ubuntu:26.04` container, the tag checked against `pyproject.toml`; lintian
 failing on errors and warnings; `lab/lab systemd-check --deb` on the runner;

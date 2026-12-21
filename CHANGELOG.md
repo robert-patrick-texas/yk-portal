@@ -10,9 +10,9 @@ release's notes from its section here.
   other dependency moves to its newest release, among them cryptography
   51.0.0, gunicorn 27.0.1 and psycopg 3.3.9. With PostgreSQL, yk-portal now
   needs PostgreSQL 15 or newer; it was 14.
-- Held back: PostgreSQL stays at 18, Ubuntu 26.04's, in the tests, the
-  release check and the lab. PostgreSQL 19 is released, but Ubuntu 26.04
-  doesn't package it.
+- PostgreSQL 19: the release check and the lab run it (the `postgres:19`
+  image), and the tests pass on it. yk-portal still needs PostgreSQL 15 or
+  newer.
 - The deployment guide and the build images install uv 0.13.12.
 
 ## 1.0.0 - 2026-10-19
