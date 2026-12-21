@@ -63,6 +63,8 @@ uv run --only-group pages python -m http.server -d _site   # http://localhost:80
 - [uv](https://docs.astral.sh/uv/) 0.13.1 or newer, except to install the package
 - for PostgreSQL: PostgreSQL 15 or newer (tested with 19), and `libpq5`
   (used by `psycopg`)
+- for the tests: `libpq5` on SQLite too, where some tests check PostgreSQL
+  settings
 
 ## Development
 
