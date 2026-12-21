@@ -33,10 +33,12 @@ sign_in() {
 [ "$(sign_in nobody wrong)" = 200 ] || fail "a failed sign-in"
 echo "sign-ins: accepted and refused, as they should be"
 
-journalctl -t yk-portal-audit --no-pager -o cat | grep -q 'LOGIN_SUCCESS .* ip=198.51.100.7' ||
+# grep reads the journal from a string, not a pipe: with pipefail, grep -q stops at the
+# first match, journalctl then fails on the closed pipe, and the match would be missed.
+grep -q 'LOGIN_SUCCESS .* ip=198.51.100.7' <<< "$(journalctl -t yk-portal-audit --no-pager -o cat)" ||
     fail "no LOGIN_SUCCESS from 198.51.100.7 in the journal"
 echo "audit journal: LOGIN_SUCCESS and LOGIN_FAILURE from 198.51.100.7"
-if journalctl -u yk-portal --no-pager -o cat | grep -qiE 'traceback|error|denied'; then
+if grep -qiE 'traceback|error|denied' <<< "$(journalctl -u yk-portal --no-pager -o cat)"; then
     fail "errors in the service's log"
 fi
 mode=$(stat -c '%a %U:%G' /var/lib/yk-portal/yk-portal.sqlite3)
@@ -53,7 +55,7 @@ for _ in $(seq 90); do
 done
 [ "$(systemctl show -p ActiveState --value yk-portal)" = failed ] ||
     fail "without its master key, yk-portal.service didn't end failed"
-journalctl -u yk-portal --no-pager -o cat | grep -q "master.key: not found" ||
+grep -q "master.key: not found" <<< "$(journalctl -u yk-portal --no-pager -o cat)" ||
     fail "the journal doesn't say why"
 echo "without its master key: failed after $(systemctl show -p NRestarts --value yk-portal)" \
     "restarts, the journal says why"

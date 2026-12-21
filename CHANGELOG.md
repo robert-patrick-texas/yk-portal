@@ -11,6 +11,9 @@ release's notes from its section here.
   build runs beside the checks, and on `main` keeps uv's cache with
   psycopg's C build; a tag's build starts afresh.
 - `scripts/check` runs the SQLite and PostgreSQL tests at the same time.
+- `lab/systemd-check` reads the service's journal from a string, not a
+  pipe. Through a pipe, an error in the journal could go unseen
+  (shellcheck 0.12.0, SC2337).
 
 ## 1.1.0 - 2026-12-21
 
