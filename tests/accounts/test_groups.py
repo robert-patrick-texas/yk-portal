@@ -37,16 +37,16 @@ def test_group_names_follow_the_radiator_rule(actor, name):
 
 
 def test_group_names_are_unique_regardless_of_case(actor):
-    create_group("NetOps", actor)
+    create_group("Network", actor)
     with pytest.raises(ValidationError) as excinfo:
-        create_group("netops", actor)
+        create_group("network", actor)
     assert code_of(excinfo) == "group_name_taken"
     with pytest.raises(IntegrityError), transaction.atomic():
-        Group.objects.create(name="NETOPS")
+        Group.objects.create(name="NETWORK")
 
 
 def test_rename_keeps_the_id_and_members(actor, make_user):
-    group = create_group("netops", actor)
+    group = create_group("network", actor)
     user = make_user()
     add_member(group, user, actor)
     group_id = group.pk
@@ -55,39 +55,39 @@ def test_rename_keeps_the_id_and_members(actor, make_user):
     assert group.name == "noc"
     assert list(user.groups.all()) == [group]
     event = AuditEvent.objects.get(event_type=EventType.GROUP_UPDATED)
-    assert event.details == {"group": "noc", "old_name": "netops"}
+    assert event.details == {"group": "noc", "old_name": "network"}
 
 
 def test_rename_to_another_case_of_its_own_name(actor):
-    group = create_group("netops", actor)
-    update_group(group, actor, name="NetOps", description="")
-    assert group.name == "NetOps"
+    group = create_group("network", actor)
+    update_group(group, actor, name="Network", description="")
+    assert group.name == "Network"
 
 
 def test_rename_to_a_name_in_use_is_refused(actor):
     create_group("noc", actor)
-    group = create_group("netops", actor)
+    group = create_group("network", actor)
     with pytest.raises(ValidationError) as excinfo:
         update_group(group, actor, name="NOC", description="")
     assert code_of(excinfo) == "group_name_taken"
 
 
 def test_change_description(actor):
-    group = create_group("netops", actor, description="old")
-    update_group(group, actor, name="netops", description="new")
+    group = create_group("network", actor, description="old")
+    update_group(group, actor, name="network", description="new")
     assert group.description == "new"
     event = AuditEvent.objects.get(event_type=EventType.GROUP_UPDATED)
-    assert event.details == {"group": "netops", "old_description": "old", "new_description": "new"}
+    assert event.details == {"group": "network", "old_description": "old", "new_description": "new"}
 
 
 def test_update_without_a_change_records_nothing(actor):
-    group = create_group("netops", actor, description="d")
-    update_group(group, actor, name="netops", description="d")
+    group = create_group("network", actor, description="d")
+    update_group(group, actor, name="network", description="d")
     assert not AuditEvent.objects.filter(event_type=EventType.GROUP_UPDATED).exists()
 
 
 def test_delete_group_removes_memberships_not_users(actor, make_user):
-    group = create_group("netops", actor)
+    group = create_group("network", actor)
     users = [make_user(), make_user()]
     for user in users:
         add_member(group, user, actor)
@@ -96,11 +96,11 @@ def test_delete_group_removes_memberships_not_users(actor, make_user):
     assert not UserGroup.objects.exists()
     assert User.objects.count() == 2
     event = AuditEvent.objects.get(event_type=EventType.GROUP_DELETED)
-    assert event.details == {"group": "netops", "members": 2}
+    assert event.details == {"group": "network", "members": 2}
 
 
 def test_the_default_group_cannot_be_deleted(actor):
-    group = create_group("netops", actor)
+    group = create_group("network", actor)
     portal_settings.update({"default_group": group.pk}, actor)
     with pytest.raises(ValidationError) as excinfo:
         delete_group(group, actor)
@@ -112,7 +112,7 @@ def test_the_default_group_cannot_be_deleted(actor):
 
 
 def test_membership_changes_are_audited_once(actor, make_user):
-    group = create_group("netops", actor)
+    group = create_group("network", actor)
     user = make_user("alice")
     add_member(group, user, actor)
     add_member(group, user, actor)
@@ -122,21 +122,21 @@ def test_membership_changes_are_audited_once(actor, make_user):
     assert not user.groups.exists()
     events = AuditEvent.objects.exclude(event_type=EventType.GROUP_CREATED).order_by("timestamp")
     assert [(e.event_type, e.target_username_snapshot, e.details) for e in events] == [
-        (EventType.GROUP_MEMBER_ADDED, "alice", {"group": "netops"}),
-        (EventType.GROUP_MEMBER_REMOVED, "alice", {"group": "netops"}),
+        (EventType.GROUP_MEMBER_ADDED, "alice", {"group": "network"}),
+        (EventType.GROUP_MEMBER_REMOVED, "alice", {"group": "network"}),
     ]
 
 
 def test_a_user_can_be_in_several_groups(actor, make_user):
     user = make_user()
-    groups = [create_group(name, actor) for name in ("netops", "noc", "vip")]
+    groups = [create_group(name, actor) for name in ("network", "noc", "vip")]
     for group in groups:
         add_member(group, user, actor)
     assert set(user.groups.all()) == set(groups)
 
 
 def test_deleting_a_user_removes_its_memberships(actor, make_user):
-    group = create_group("netops", actor)
+    group = create_group("network", actor)
     user = make_user()
     add_member(group, user, actor)
     user.delete()

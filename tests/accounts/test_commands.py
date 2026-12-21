@@ -26,7 +26,7 @@ def temporary_password(output: str) -> str:
 
 def test_bootstrap_admin(monkeypatch):
     monkeypatch.setattr("getpass.getuser", lambda: "root")
-    monkeypatch.setenv("SUDO_USER", "rob")
+    monkeypatch.setenv("SUDO_USER", "jdoe")
     output = run("bootstrap-admin", "Alice")
     assert "Created the admin account alice." in output
     assert re.search(r"It expires \d{4}-\d\d-\d\d \d\d:\d\d UTC", output)
@@ -37,7 +37,7 @@ def test_bootstrap_admin(monkeypatch):
     assert check_web_password(temporary_password(output), user.temporary_password_hash)
     event = AuditEvent.objects.get()
     assert event.event_type == EventType.ADMIN_BOOTSTRAPPED
-    assert event.actor_username_snapshot == "cli:root (sudo by rob)"
+    assert event.actor_username_snapshot == "cli:root (sudo by jdoe)"
 
 
 def test_bootstrap_admin_prompts_for_the_username(monkeypatch):

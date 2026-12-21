@@ -6,6 +6,8 @@ release's notes from its section here.
 
 ## Unreleased
 
+- An installation from source, and development, need uv 0.14.0 or newer;
+  it was 0.13.1. The package needs no uv.
 - The release workflow also runs on each push to `main`, without the
   release, so the commit to tag is checked before the tag. The package
   build runs beside the checks, and on `main` keeps uv's cache with

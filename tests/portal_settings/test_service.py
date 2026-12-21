@@ -32,7 +32,7 @@ def test_defaults_match_addendum_3_2():
 
 def test_update_and_read_back(actor):
     expected = PortalSettings(
-        portal_name="NetOps <Portal>",
+        portal_name="Network <Portal>",
         login_notice="Authorized use only.\nActivity is logged.",
         idle_timeout_minutes=30,
         max_session_hours=8,
@@ -95,7 +95,7 @@ def test_updated_by(actor, make_user):
         ("step_up_before_reveal", "on"),
         ("default_theme", "sepia"),
         ("default_group", uuid.uuid4()),
-        ("default_group", "netops"),
+        ("default_group", "network"),
         ("no_such_setting", 1),
     ],
 )
@@ -130,13 +130,13 @@ def test_limits_are_inclusive(actor, key, value):
 
 
 def test_default_group(actor):
-    netops = create_group("netops", actor)
-    update({"default_group": netops.pk}, actor)
-    assert current().default_group == netops.pk
+    network = create_group("network", actor)
+    update({"default_group": network.pk}, actor)
+    assert current().default_group == network.pk
     update({"default_group": None}, actor)
     assert current().default_group is None
     events = AuditEvent.objects.filter(event_type=EventType.SETTING_CHANGED).order_by("timestamp")
     assert [e.details for e in events] == [
-        {"setting": "default_group", "old": None, "new": "netops"},
-        {"setting": "default_group", "old": "netops", "new": None},
+        {"setting": "default_group", "old": None, "new": "network"},
+        {"setting": "default_group", "old": "network", "new": None},
     ]

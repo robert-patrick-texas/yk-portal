@@ -26,7 +26,7 @@ Ubuntu 26.04 LTS on amd64. The package needs nothing more: apt installs what
 it depends on, such as Ubuntu's Python 3.14 and `libpq5`.
 
 Installing from source needs Ubuntu's Python (3.14.4 or newer), `libpq5` for
-PostgreSQL, and [uv](https://docs.astral.sh/uv/) 0.13.1 or newer, installed
+PostgreSQL, and [uv](https://docs.astral.sh/uv/) 0.14.0 or newer, installed
 for root:
 
 ```bash

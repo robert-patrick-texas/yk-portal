@@ -77,5 +77,5 @@ def test_cli_actor(monkeypatch):
     monkeypatch.setattr("getpass.getuser", lambda: "yk-portal")
     monkeypatch.delenv("SUDO_USER", raising=False)
     assert Actor.cli() == Actor(user=None, name="cli:yk-portal")
-    monkeypatch.setenv("SUDO_USER", "rob")
-    assert Actor.cli().name == "cli:yk-portal (sudo by rob)"
+    monkeypatch.setenv("SUDO_USER", "jdoe")
+    assert Actor.cli().name == "cli:yk-portal (sudo by jdoe)"

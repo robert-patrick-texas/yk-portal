@@ -130,35 +130,35 @@ def test_email_addresses_fit_the_column(actor):
 
 
 def test_new_users_get_the_default_group(actor):
-    netops = create_group("netops", actor)
-    portal_settings.update({"default_group": netops.pk}, actor)
+    network = create_group("network", actor)
+    portal_settings.update({"default_group": network.pk}, actor)
     user = services.create_user("alice", actor).user
-    assert list(user.groups.all()) == [netops]
+    assert list(user.groups.all()) == [network]
     assert AuditEvent.objects.get(event_type=EventType.ACCOUNT_CREATED).details["groups"] == [
-        "netops"
+        "network"
     ]
 
 
 def test_groups_given_replace_the_default(actor):
-    netops = create_group("netops", actor)
+    network = create_group("network", actor)
     noc = create_group("noc", actor)
-    portal_settings.update({"default_group": netops.pk}, actor)
+    portal_settings.update({"default_group": network.pk}, actor)
     assert list(services.create_user("alice", actor, groups=[noc]).user.groups.all()) == [noc]
     assert not services.create_user("bob", actor, groups=[]).user.groups.exists()
 
 
 def test_create_migrated_user(actor):
-    netops = create_group("netops", actor)
-    portal_settings.update({"default_group": netops.pk}, actor)
+    network = create_group("network", actor)
+    portal_settings.update({"default_group": network.pk}, actor)
     user = services.create_migrated_user("alice", actor, "test")
     user = User.objects.get(pk=user.pk)
     assert user.state == A
     assert roles(user) == {"user"}
-    assert list(user.groups.all()) == [netops]
+    assert list(user.groups.all()) == [network]
     assert (user.email, user.temporary_password_hash) == ("", "")
     assert user.temporary_password_expires_at is None
     event = AuditEvent.objects.get(event_type=EventType.ACCOUNT_CREATED)
-    assert event.details == {"roles": ["user"], "groups": ["netops"], "source": "test"}
+    assert event.details == {"roles": ["user"], "groups": ["network"], "source": "test"}
 
 
 @pytest.mark.parametrize(

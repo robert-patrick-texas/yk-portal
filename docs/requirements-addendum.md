@@ -466,7 +466,7 @@ Decides spec §50 items 1 to 4.
 |---|---|
 | Operating system | Ubuntu 26.04 LTS |
 | Python | 3.14.4 or newer (`requires-python = ">=3.14.4"`) |
-| Project and environment tool | uv 0.13.1 or newer (`[tool.uv] required-version = ">=0.13.1"`); no pip |
+| Project and environment tool | uv 0.14.0 or newer (`[tool.uv] required-version = ">=0.14.0"`); no pip |
 | Web framework | Django, the newest release: 6.1 (`django>=6.1.4,<6.2`), since 2026-12-03 (user's decision: every dependency at its newest release). Until then the long-term-support release, 5.2. The cost: 5.2 has security fixes until April 2028, and 6.1 is not a long-term-support release, so yk-portal now follows each Django release; 6.1 needs PostgreSQL 15 or newer, where 5.2 took 14. |
 | Pages | Server-rendered Django templates (no single-page app) |
 | Data access | Django ORM and migrations, the same migrations for SQLite and PostgreSQL; psycopg 3 for PostgreSQL |
@@ -657,6 +657,7 @@ live connector (section 11) carries removals.
 | 2026-12-03 | Django 6.1, the newest release, replaces the 5.2 LTS: every dependency moves to its newest release at each yk-portal release. It gives up 5.2's security fixes until April 2028 and needs PostgreSQL 15 or newer | 10, 18.1 |
 | 2026-12-03 | PostgreSQL is held at 18, Ubuntu 26.04's, in the tests, the release check and the lab, though 19 is released: Ubuntu 26.04 doesn't package 19 | 18.1 |
 | 2026-12-20 | PostgreSQL 19 replaces 18 in the tests, the release check and the lab (the `postgres:19` image in both): every project moves to 19, and the development machine runs 19 from PostgreSQL's own apt repository | 18.1 |
+| 2026-12-21 | uv 0.14.0 or newer, the version the build images and the deployment guide install (was 0.13.1) | 10 |
 | 2026-12-21 | The release workflow runs on each push to `main` too, without the release, in place of a dry run before the tag; the package build runs beside the checks; `scripts/check` runs the two test runs at the same time | 18.7, 21.6 |
 
 ---

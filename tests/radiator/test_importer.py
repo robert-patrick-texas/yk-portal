@@ -105,8 +105,8 @@ def events(event_type: EventType) -> list[AuditEvent]:
 
 
 def test_full_import_creates_accounts_and_adds_keys(run, actor):
-    netops = create_group("netops", actor)
-    portal_settings.update({"default_group": netops.pk}, actor)
+    network = create_group("network", actor)
+    portal_settings.update({"default_group": network.pk}, actor)
     output = run(
         row(label="primary, slot 2"),
         row(public_id=PUB2, private_id=PRIV2, aes_key=K2, password="", active="0", accessed=""),
@@ -121,7 +121,7 @@ def test_full_import_creates_accounts_and_adds_keys(run, actor):
     alice = User.objects.get(username="alice")
     assert alice.state == AccountState.ACTIVE
     assert set(alice.roles.values_list("name", flat=True)) == {"user"}
-    assert list(alice.groups.all()) == [netops]
+    assert list(alice.groups.all()) == [network]
     assert (alice.email, alice.temporary_password_hash) == ("", "")
 
     first = key(PUB1)
