@@ -115,6 +115,26 @@ def test_only_an_earlier_build_is_replaced(tmp_path):
     assert (site / "index.html").exists()
 
 
+def test_local_files_stay_out_of_the_site(tmp_path, monkeypatch):
+    """Only Markdown that git tracks becomes a page. The local files a developer keeps
+    beside the tree, which the project's .gitignore lists, never reach the site."""
+    local = ["STATUS.md", "CLAUDE.local.md", "local-notes/note.md", ".claude/note.md"]
+    repo = tmp_path / "repo"
+    write(repo, {"README.md": "# Project\n", **dict.fromkeys(local, "# Private\n")})
+    (repo / ".gitignore").write_text((ROOT / ".gitignore").read_text())
+    for args in (["init", "-q"], ["add", "-A"]):
+        subprocess.run(["git", *args], cwd=repo, capture_output=True, check=True)
+    monkeypatch.setattr(build_pages, "ROOT", repo)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "example/project")
+    monkeypatch.setenv("GITHUB_REF_NAME", "main")
+
+    assert build_pages.main([str(tmp_path / "site")]) == 0
+    site = tmp_path / "site"
+    files = {str(path.relative_to(site)) for path in site.rglob("*") if path.is_file()}
+    assert files == {".build-pages", ".nojekyll", "index.html", "style.css"}
+    assert "Private" not in (site / "index.html").read_text()
+
+
 @pytest.mark.parametrize(
     ("source", "page"),
     [
