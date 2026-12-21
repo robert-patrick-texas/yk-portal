@@ -657,6 +657,7 @@ live connector (section 11) carries removals.
 | 2026-12-03 | Django 6.1, the newest release, replaces the 5.2 LTS: every dependency moves to its newest release at each yk-portal release. It gives up 5.2's security fixes until April 2028 and needs PostgreSQL 15 or newer | 10, 18.1 |
 | 2026-12-03 | PostgreSQL is held at 18, Ubuntu 26.04's, in the tests, the release check and the lab, though 19 is released: Ubuntu 26.04 doesn't package 19 | 18.1 |
 | 2026-12-20 | PostgreSQL 19 replaces 18 in the tests, the release check and the lab (the `postgres:19` image in both): every project moves to 19, and the development machine runs 19 from PostgreSQL's own apt repository | 18.1 |
+| 2026-12-21 | The release workflow runs on each push to `main` too, without the release, in place of a dry run before the tag; the package build runs beside the checks; `scripts/check` runs the two test runs at the same time | 18.7, 21.6 |
 
 ---
 
@@ -898,7 +899,7 @@ that folds only ASCII letters. `yk-portal migrate` is spec §36's
 18.7 The tests run on SQLite and on PostgreSQL with the production database
 settings; SQLite's test database is a file, with WAL and IMMEDIATE
 transactions, so threads share it. `scripts/check` runs every check and both
-test runs.
+test runs, the two at the same time.
 
 ---
 
@@ -1255,13 +1256,14 @@ release.
 21.6 **Releases** (user's decision). A pushed tag `vVERSION` runs
 `.github/workflows/release.yml`: `scripts/check` in an `ubuntu:26.04`
 container with a PostgreSQL service (a role that may create databases,
-not a superuser); the package built by `packaging/deb/build` in an
+not a superuser); beside it, the package built by `packaging/deb/build` in an
 `ubuntu:26.04` container, the tag checked against `pyproject.toml`; lintian
 failing on errors and warnings; `lab/lab systemd-check --deb` on the runner;
 then the GitHub release with the package, `SHA256SUMS`, a build provenance
 attestation (`gh attestation verify`), and the changelog's section as its
-notes. Run by hand, it stops before the release. Actions are pinned to
-commits, as in `pages.yml`.
+notes. Each push to `main` runs it too, and so does a run by hand: both stop
+before the release, so the commit to tag is checked before the tag. Actions
+are pinned to commits, as in `pages.yml`.
 
 21.7 Checked before the first release: the package built and lintian-clean;
 `lab/lab systemd-check --deb` (upgrade, failed backup, skipped backup, newer

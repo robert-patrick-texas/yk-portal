@@ -434,17 +434,19 @@ the package, removal and purge ([the lab](../lab/README.md)).
 1. Set the version in `pyproject.toml`, run `uv lock`, and add the version's
    section to `CHANGELOG.md` (`## 1.0.1 - YYYY-MM-DD`): its text becomes the
    release's notes.
-2. Commit and push, then tag and push the tag:
+2. Commit and push. The push runs the release workflow without the release
+   (below). When that run has passed, tag the commit and push the tag:
    ```bash
    git tag -a v1.0.1 -m "yk-portal 1.0.1"
    git push origin v1.0.1
    ```
 
 The tag starts `.github/workflows/release.yml`: every check on both backends,
-the package built in an `ubuntu:26.04` container, lintian,
-`lab/lab systemd-check --deb`, then the GitHub release with the package,
-`SHA256SUMS` and a signed build provenance attestation. Run by hand (Actions,
-Release, Run workflow), it does everything but the release.
+and beside them the package built in an `ubuntu:26.04` container, lintian,
+`lab/lab systemd-check --deb`; then the GitHub release with the package,
+`SHA256SUMS` and a signed build provenance attestation. Each push to `main`
+runs it too, and so does a run by hand (Actions, Release, Run workflow): it
+then does everything but the release.
 
 ## Logs
 

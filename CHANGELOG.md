@@ -4,6 +4,14 @@ What changed in each yk-portal release. Versions follow
 [Semantic Versioning](https://semver.org/); the release workflow takes each
 release's notes from its section here.
 
+## Unreleased
+
+- The release workflow also runs on each push to `main`, without the
+  release, so the commit to tag is checked before the tag. The package
+  build runs beside the checks, and on `main` keeps uv's cache with
+  psycopg's C build; a tag's build starts afresh.
+- `scripts/check` runs the SQLite and PostgreSQL tests at the same time.
+
 ## 1.1.0 - 2026-12-21
 
 yk-portal now runs on Django 6.1, with the newest release of every

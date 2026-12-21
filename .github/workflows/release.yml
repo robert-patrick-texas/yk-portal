@@ -1,14 +1,16 @@
 # A release, when a tag vVERSION is pushed (docs/deployment.md, "Releases"):
-# every check on both database backends, the Debian package built in an
-# Ubuntu 26.04 container (packaging/deb/build), lintian, the package installed,
-# upgraded and removed under systemd (lab/lab systemd-check --deb), then the
-# GitHub release with the package, SHA256SUMS and a signed build provenance
-# attestation, its notes from CHANGELOG.md. Run by hand (workflow_dispatch),
-# it does everything but the release. Actions are pinned to commits.
+# every check on both database backends, and beside them the Debian package
+# built in an Ubuntu 26.04 container (packaging/deb/build), lintian, the package
+# installed, upgraded and removed under systemd (lab/lab systemd-check --deb),
+# then the GitHub release with the package, SHA256SUMS and a signed build
+# provenance attestation, its notes from CHANGELOG.md. On each push to main, and
+# run by hand (workflow_dispatch), it does everything but the release: so the
+# commit to tag is checked before the tag. Actions are pinned to commits.
 name: Release
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -56,7 +58,6 @@ jobs:
           scripts/check
 
   package:
-    needs: check
     runs-on: ubuntu-latest
     container: ubuntu:26.04
     permissions:
@@ -70,7 +71,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # uv's cache, with psycopg's C build, apart from check's. setup-uv keeps no
+      # cache for a tag, so a release builds everything again.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          cache-suffix: package
       - name: The tag names the version in pyproject.toml
         if: startsWith(github.ref, 'refs/tags/')
         run: |
@@ -106,7 +111,7 @@ jobs:
         run: lab/lab systemd-check --deb dist/*.deb
 
   release:
-    needs: install-check
+    needs: [check, install-check]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
