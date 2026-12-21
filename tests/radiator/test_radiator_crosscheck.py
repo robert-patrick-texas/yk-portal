@@ -3,8 +3,9 @@ never changed (addendum §6, §7).
 
 radiator-yubikey must load yk-portal's export as it is, and give it back
 unchanged; yk-portal must import radiator-yubikey's export, with its PINs and
-counters. The checkout is ../radiator-yubikey, or $YK_PORTAL_RADIATOR_YUBIKEY;
-the tests are skipped without it, sqlite3, openssl or Perl's Crypt::Rijndael.
+counters. The checkout is $YK_PORTAL_RADIATOR_YUBIKEY, or one beside this
+repository (BESIDE); the tests are skipped without it, sqlite3, openssl or
+Perl's Crypt::Rijndael.
 """
 
 import os
@@ -24,7 +25,17 @@ from yk_portal.yubikeys.otp import OtpRejected, Rejection, parse_otp
 from yk_portal.yubikeys.service import accept_otp
 
 REPO = Path(__file__).resolve().parents[2]
-RADIATOR = Path(os.environ.get("YK_PORTAL_RADIATOR_YUBIKEY", REPO.parent / "radiator-yubikey"))
+# radiator-yubikey beside this repository: a plain clone, or one in a folder of its own.
+BESIDE = [
+    REPO.parent / "radiator-yubikey",
+    REPO.parent.parent / "radiator-yubikey" / "radiator-yubikey",
+]
+RADIATOR = Path(
+    os.environ.get(
+        "YK_PORTAL_RADIATOR_YUBIKEY",
+        next((path for path in BESIDE if (path / "yubikey-db.sh").is_file()), BESIDE[0]),
+    )
+)
 
 K1 = "6b1f0a9d2c7e4f3a8b5d0c1e9f2a7b6d"
 K2 = "0f1e2d3c4b5a69788796a5b4c3d2e1f0"

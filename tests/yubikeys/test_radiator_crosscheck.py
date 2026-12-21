@@ -3,8 +3,8 @@
 OTPs made with its tests/make-otp.sh must get the same verdict, for the same
 reason, and leave the same stored counters in yk-portal as `yubikey-db.sh
 verify` gives and leaves in a radiator-yubikey database. The checkout is
-../radiator-yubikey, or $YK_PORTAL_RADIATOR_YUBIKEY; the tests are skipped
-without it, sqlite3, openssl or Perl's Crypt::Rijndael.
+$YK_PORTAL_RADIATOR_YUBIKEY, or one beside this repository (BESIDE); the tests
+are skipped without it, sqlite3, openssl or Perl's Crypt::Rijndael.
 """
 
 import os
@@ -21,7 +21,17 @@ from yk_portal.yubikeys.otp import OtpRejected, Rejection, parse_otp
 from yk_portal.yubikeys.service import accept_otp
 
 REPO = Path(__file__).resolve().parents[2]
-RADIATOR = Path(os.environ.get("YK_PORTAL_RADIATOR_YUBIKEY", REPO.parent / "radiator-yubikey"))
+# radiator-yubikey beside this repository: a plain clone, or one in a folder of its own.
+BESIDE = [
+    REPO.parent / "radiator-yubikey",
+    REPO.parent.parent / "radiator-yubikey" / "radiator-yubikey",
+]
+RADIATOR = Path(
+    os.environ.get(
+        "YK_PORTAL_RADIATOR_YUBIKEY",
+        next((path for path in BESIDE if (path / "yubikey-db.sh").is_file()), BESIDE[0]),
+    )
+)
 
 PUBLIC_ID = "vvccccbbcdef"
 PRIVATE_ID = "4a6f8e2d1c3b"

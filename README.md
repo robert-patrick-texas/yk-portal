@@ -89,9 +89,11 @@ check).
 counters against radiator-yubikey's `tests/make-otp.sh` and `yubikey-db.sh
 verify` (addendum §8.2), and `tests/radiator/test_radiator_crosscheck.py`
 loads yk-portal's export into `yubikey-db.sh` and imports its export, without
-changing radiator-yubikey. They use the checkout at `../radiator-yubikey` (or
-`$YK_PORTAL_RADIATOR_YUBIKEY`) and need `sqlite3`, `openssl` and
-`libcrypt-rijndael-perl`; without them they are skipped.
+changing radiator-yubikey. They use `$YK_PORTAL_RADIATOR_YUBIKEY`, or the
+checkout beside this one: `../radiator-yubikey`, or
+`../../radiator-yubikey/radiator-yubikey` where each repository sits in a folder
+of its own. They need `sqlite3`, `openssl` and `libcrypt-rijndael-perl`;
+without them they are skipped.
 
 `manage.py` uses the development settings (`yk_portal.settings.dev`), with
 files in the current directory: `dev.sqlite3` and `dev-master.key`.
