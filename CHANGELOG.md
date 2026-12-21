@@ -4,7 +4,13 @@ What changed in each yk-portal release. Versions follow
 [Semantic Versioning](https://semver.org/); the release workflow takes each
 release's notes from its section here.
 
-## Unreleased
+## 1.1.0 - 2026-12-21
+
+yk-portal now runs on Django 6.1, with the newest release of every
+dependency, and is tested with PostgreSQL 19. With PostgreSQL, it now needs
+PostgreSQL 15 or newer. To upgrade, install this release's package with apt,
+as `docs/deployment.md` says: the package backs the database up and migrates
+it.
 
 - Django 6.1 (6.1.4) replaces the 5.2 long-term-support release, and every
   other dependency moves to its newest release, among them cryptography
