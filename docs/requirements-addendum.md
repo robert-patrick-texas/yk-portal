@@ -579,86 +579,86 @@ live connector (section 11) carries removals.
 
 ## 15. Decision log
 
-| Date | Decision | Applied in |
-|---|---|---|
-| 2026-10-16 | Project name `yk-portal`; separate project; radiator-yubikey not modified | 1 |
-| 2026-10-16 | Admin settings page; light and dark themes | 3, 4 |
-| 2026-10-16 | Passwords hashed: Argon2id for web login, SHA-512 crypt for Radiator; same password today | 2 |
-| 2026-10-16 | Groups: admin-defined, 0..n per user, default group; grant nothing in yk-portal; not exported yet | 5 |
-| 2026-10-16 | Export now: CSV through the CLI, no web download | 6 |
-| 2026-10-16 | No Radiator database exists today; build the importer anyway | 1.5, 7 |
-| 2026-10-16 | Deleting from Radiator waits for the live connector | 6.6, 11 |
-| 2026-10-16 | yk-portal owns the data of its users | 1.4 |
-| 2026-10-16 | Lockout reaching Radiator waits for the live connector (interim rule in 6.3) | 6.3, 11 |
-| 2026-10-16 | Counter sync from Radiator is part of the importer | 7.5 |
-| 2026-10-16 | The SHA-512 hash is not additionally encrypted | 2.7 |
-| 2026-10-16 | Python 3.14.4+, uv 0.13.1+, Django LTS (the newest Django release since 2026-12-03), server-rendered pages | 10 |
-| 2026-10-16 | The web login tolerates `password:OTP`; password + OTP stays the standard form | 2.9 |
-| 2026-10-16 | PROVISIONING accounts lock after consecutive failed logins reach the limit | 2.10 |
-| 2026-10-16 | Unlocking an account that still has a temporary password returns it to PROVISIONING | 2.10 |
-| 2026-10-16 | The password limit is 80 bytes of UTF-8; control characters are rejected | 2.6 |
-| 2026-10-16 | The temporary password stays valid until onboarding completes | 2.11 |
-| 2026-10-16 | Enabling a DISABLED account needs a permanent password (a YubiKey with a PIN since 2026-10-17) | 2.12 |
-| 2026-10-16 | An enabled admin is an admin in any state but DISABLED | 2.13 |
-| 2026-10-16 | Temporary passwords: generated, 19 characters, `xxxx-xxxx-xxxx-xxxx` | 14.1 |
-| 2026-10-16 | Email is required during onboarding | 14.2 |
-| 2026-10-16 | Users keep their last enabled YubiKey; admins can take it | 14.3 |
-| 2026-10-16 | The key-test page says why an OTP was refused | 14.4 |
-| 2026-10-16 | The user's remove page says nothing about Radiator | 14.5 |
-| 2026-10-16 | Imported plain-text PINs are taken as Radiator has them, without the password policy | 7.3 |
-| 2026-10-16 | A `$6$` hash without `{crypt}` is rejected at import | 7.3 |
-| 2026-10-16 | With `--skip-invalid`, rows for usernames reserved for Radiator are skipped, not invalid | 7.2 |
-| 2026-10-16 | The import's audit event is recorded only when the import changed something (narrowed 2026-10-17) | 7.1 |
-| 2026-10-17 | Each YubiKey has its own PIN; the web login checks the PIN of the YubiKey used; accounts have no password but the temporary one | 2.2, 2.3 |
-| 2026-10-17 | Failed logins count per YubiKey and per account; any one count at the limit locks the account; a success clears only its YubiKey's count and the account's | 2.14 |
-| 2026-10-17 | Users change a YubiKey's PIN with an OTP from it, optionally on all their YubiKeys; other sessions end | 2.15 |
-| 2026-10-17 | Admins can set any user's YubiKey PIN, as root can set any user's password | 2.16 |
-| 2026-10-17 | Import report lines are short, such as `skipped: reserved username` | 7.1 |
-| 2026-10-17 | The import's audit event is recorded only when YubiKeys were added; moving counters is routine | 7.1 |
-| 2026-10-17 | A PIN set by an admin ends all the user's sessions; the user isn't asked to change it | 2.16 |
-| 2026-10-18 | Admin pages: role checked at every request, never cached; admins may act on their own account within the last-admin rule | 16.1, 16.2 |
-| 2026-10-18 | Pre-provisioning: optional OTP, no PIN; temporary passwords shown once | 16.4, 16.5 |
-| 2026-10-18 | Hard delete is confirmed by entering the username (typed or pasted) | 16.6 |
-| 2026-10-18 | Each reveal needs its own step-up; one can reveal both values; shown for 60 seconds | 16.7 |
-| 2026-10-18 | Accounts get an optional display name and comment, for admins only | 12, 16.9 |
-| 2026-10-18 | Audit events can't be changed or deleted, also refused by database triggers | 17.1 |
-| 2026-10-19 | Backup and restore aren't hindered by the audit triggers or by permissions: a restore rewrites the audit log in one transaction, with no table ownership needed | 17.1 |
-| 2026-10-18 | The audit log page: search, filters, an account's events by ID, a page per event | 17.3 |
-| 2026-10-18 | New events: `LOGOUT`, `ACCESS_DENIED`; a refused OTP on the PIN page is recorded | 17.4 |
-| 2026-10-18 | Reveal events record whether a step-up confirmed them | 17.5 |
-| 2026-10-18 | The journal copy is apart from the application's log (`yk-portal-audit`, authpriv), at any log level, from the commands too | 17.6 |
-| 2026-10-18 | A temporary password typed as the username isn't named in the audit log | 17.7 |
-| 2026-10-19 | A PIN typed as the username is named if it is a valid username: unknown usernames tried must be visible | 17.7 |
-| 2026-10-19 | PostgreSQL: one dedicated role that owns the database and has no other privileges; UTF-8 with the C.UTF-8 locale; connections kept for 60 seconds, no pool | 18.2 |
-| 2026-10-19 | Both backends list in code-point order and search ignoring the case of every letter; audit details stored with their characters; lengths checked before writing | 18.3 |
-| 2026-10-19 | Changes at the same moment end as on SQLite: the admin role's row and the account's row are locked first, a value taken meanwhile is "taken", settings changes take turns | 18.4 |
-| 2026-10-19 | Tests check that the migrations build the models' schema on each backend, and undo and redo | 18.5 |
-| 2026-10-19 | `database-status` command; `migrate` is spec §36's `database-migrate` | 18.6 |
-| 2026-10-19 | Backups: every table but the sessions, read in one snapshot while yk-portal runs, as JSON Lines in AES-256-GCM segments behind a header anyone can read | 19.2, 19.3 |
-| 2026-10-19 | `database-export` and `database-import` are `backup-create` and `backup-restore`: no unencrypted export; a backup moves a database between backends | 19.1 |
-| 2026-10-19 | A backup restores only with the same schema and master key; `backup-verify` checks everything a restore checks | 19.4, 19.5 |
-| 2026-10-19 | A restore needs `--replace` for a database with data and `restore` typed (or `--no-input`), and runs in one transaction | 19.6 |
-| 2026-10-19 | A restore never moves OTP counters back, keeps the audit events, and ends every session | 19.7 |
-| 2026-10-19 | psycopg's C implementation is an optional build for PostgreSQL installations (`--postgresql-c`), not a requirement or a bundled binary | 20.6 |
-| 2026-10-19 | A lab: yk-portal in a Docker container, published on the host's 127.0.0.1, reached from the Internet only through the host's nginx, taken down when not in use | 20.11 |
-| 2026-10-19 | yk-portal can be published under a path of a site, such as `https://www.example.com/yk/`, as the user's lab is | 20.2 |
-| 2026-10-19 | `yk-portal serve` runs gunicorn from the configuration file, workers configurable (4), the application loaded before the workers, ready reported to systemd, no access log | 20.1 |
-| 2026-10-19 | `X-Forwarded-Proto` is believed only from the trusted proxies; plain HTTP is redirected to `public_base_url`; HSTS for a year on a host name of its own, with the names under it, not preloaded | 20.3 |
-| 2026-10-19 | Failed sign-ins are limited per address (10 in 15 minutes, settings), counted from the audit log; a waiting address isn't checked, so it can't lock accounts | 20.4 |
-| 2026-10-19 | No page is cached; static files for a minute; requests over 256 KiB and file uploads are refused | 20.5 |
-| 2026-10-19 | `/health/live` and `/health/ready` (database, migrations, master key), answered before the host name is checked | 20.7 |
-| 2026-10-19 | Installed by `deploy/install` into a new `/opt/yk-portal/releases/VERSION-TIME` each time, with `current` pointing at the one in use; a sandboxed systemd unit that gives up after 5 failed starts in 2 minutes; every command's files at umask 077 | 20.9 |
-| 2026-10-19 | Under a path: no HSTS header (the site's policy), and a CSRF cookie name of yk-portal's own (`yk_csrftoken`) | 20.2 |
-| 2026-10-19 | The first release is 1.0.0, a Debian package for Ubuntu 26.04 LTS installed in `/opt/yk-portal` | 21.1, 21.2 |
-| 2026-10-19 | A package upgrade stops the service and backs the database up with the old version first (no backup, no upgrade), then migrates and starts the service again | 21.4 |
-| 2026-10-19 | Releases are built and published by GitHub Actions from a tag, with `SHA256SUMS` and a signed build provenance attestation | 21.6 |
-| 2026-10-19 | `deploy/install` stays, for installing from source; the two refuse to go over each other | 21.2 |
-| 2026-10-19 | The package: amd64 only; psycopg's C implementation always included; a purge keeps the master key, the database and the backups; no apt repository yet | 21.3, 21.5 |
-| 2026-12-03 | Django 6.1, the newest release, replaces the 5.2 LTS: every dependency moves to its newest release at each yk-portal release. It gives up 5.2's security fixes until April 2028 and needs PostgreSQL 15 or newer | 10, 18.1 |
-| 2026-12-03 | PostgreSQL is held at 18, Ubuntu 26.04's, in the tests, the release check and the lab, though 19 is released: Ubuntu 26.04 doesn't package 19 | 18.1 |
-| 2026-12-20 | PostgreSQL 19 replaces 18 in the tests, the release check and the lab (the `postgres:19` image in both): every project moves to 19, and the development machine runs 19 from PostgreSQL's own apt repository | 18.1 |
-| 2026-12-21 | uv 0.14.0 or newer, the version the build images and the deployment guide install (was 0.13.1) | 10 |
-| 2026-12-21 | The release workflow runs on each push to `main` too, without the release, in place of a dry run before the tag; the package build runs beside the checks; `scripts/check` runs the two test runs at the same time | 18.7, 21.6 |
+| Date · Decision · Applied in |
+|---|
+| **2026-10-16** Project name `yk-portal`; separate project; radiator-yubikey not modified · **Applied in:** 1 |
+| **2026-10-16** Admin settings page; light and dark themes · **Applied in:** 3, 4 |
+| **2026-10-16** Passwords hashed: Argon2id for web login, SHA-512 crypt for Radiator; same password today · **Applied in:** 2 |
+| **2026-10-16** Groups: admin-defined, 0..n per user, default group; grant nothing in yk-portal; not exported yet · **Applied in:** 5 |
+| **2026-10-16** Export now: CSV through the CLI, no web download · **Applied in:** 6 |
+| **2026-10-16** No Radiator database exists today; build the importer anyway · **Applied in:** 1.5, 7 |
+| **2026-10-16** Deleting from Radiator waits for the live connector · **Applied in:** 6.6, 11 |
+| **2026-10-16** yk-portal owns the data of its users · **Applied in:** 1.4 |
+| **2026-10-16** Lockout reaching Radiator waits for the live connector (interim rule in 6.3) · **Applied in:** 6.3, 11 |
+| **2026-10-16** Counter sync from Radiator is part of the importer · **Applied in:** 7.5 |
+| **2026-10-16** The SHA-512 hash is not additionally encrypted · **Applied in:** 2.7 |
+| **2026-10-16** Python 3.14.4+, uv 0.13.1+, Django LTS (the newest Django release since 2026-12-03), server-rendered pages · **Applied in:** 10 |
+| **2026-10-16** The web login tolerates `password:OTP`; password + OTP stays the standard form · **Applied in:** 2.9 |
+| **2026-10-16** PROVISIONING accounts lock after consecutive failed logins reach the limit · **Applied in:** 2.10 |
+| **2026-10-16** Unlocking an account that still has a temporary password returns it to PROVISIONING · **Applied in:** 2.10 |
+| **2026-10-16** The password limit is 80 bytes of UTF-8; control characters are rejected · **Applied in:** 2.6 |
+| **2026-10-16** The temporary password stays valid until onboarding completes · **Applied in:** 2.11 |
+| **2026-10-16** Enabling a DISABLED account needs a permanent password (a YubiKey with a PIN since 2026-10-17) · **Applied in:** 2.12 |
+| **2026-10-16** An enabled admin is an admin in any state but DISABLED · **Applied in:** 2.13 |
+| **2026-10-16** Temporary passwords: generated, 19 characters, `xxxx-xxxx-xxxx-xxxx` · **Applied in:** 14.1 |
+| **2026-10-16** Email is required during onboarding · **Applied in:** 14.2 |
+| **2026-10-16** Users keep their last enabled YubiKey; admins can take it · **Applied in:** 14.3 |
+| **2026-10-16** The key-test page says why an OTP was refused · **Applied in:** 14.4 |
+| **2026-10-16** The user's remove page says nothing about Radiator · **Applied in:** 14.5 |
+| **2026-10-16** Imported plain-text PINs are taken as Radiator has them, without the password policy · **Applied in:** 7.3 |
+| **2026-10-16** A `$6$` hash without `{crypt}` is rejected at import · **Applied in:** 7.3 |
+| **2026-10-16** With `--skip-invalid`, rows for usernames reserved for Radiator are skipped, not invalid · **Applied in:** 7.2 |
+| **2026-10-16** The import's audit event is recorded only when the import changed something (narrowed 2026-10-17) · **Applied in:** 7.1 |
+| **2026-10-17** Each YubiKey has its own PIN; the web login checks the PIN of the YubiKey used; accounts have no password but the temporary one · **Applied in:** 2.2, 2.3 |
+| **2026-10-17** Failed logins count per YubiKey and per account; any one count at the limit locks the account; a success clears only its YubiKey's count and the account's · **Applied in:** 2.14 |
+| **2026-10-17** Users change a YubiKey's PIN with an OTP from it, optionally on all their YubiKeys; other sessions end · **Applied in:** 2.15 |
+| **2026-10-17** Admins can set any user's YubiKey PIN, as root can set any user's password · **Applied in:** 2.16 |
+| **2026-10-17** Import report lines are short, such as `skipped: reserved username` · **Applied in:** 7.1 |
+| **2026-10-17** The import's audit event is recorded only when YubiKeys were added; moving counters is routine · **Applied in:** 7.1 |
+| **2026-10-17** A PIN set by an admin ends all the user's sessions; the user isn't asked to change it · **Applied in:** 2.16 |
+| **2026-10-18** Admin pages: role checked at every request, never cached; admins may act on their own account within the last-admin rule · **Applied in:** 16.1, 16.2 |
+| **2026-10-18** Pre-provisioning: optional OTP, no PIN; temporary passwords shown once · **Applied in:** 16.4, 16.5 |
+| **2026-10-18** Hard delete is confirmed by entering the username (typed or pasted) · **Applied in:** 16.6 |
+| **2026-10-18** Each reveal needs its own step-up; one can reveal both values; shown for 60 seconds · **Applied in:** 16.7 |
+| **2026-10-18** Accounts get an optional display name and comment, for admins only · **Applied in:** 12, 16.9 |
+| **2026-10-18** Audit events can't be changed or deleted, also refused by database triggers · **Applied in:** 17.1 |
+| **2026-10-19** Backup and restore aren't hindered by the audit triggers or by permissions: a restore rewrites the audit log in one transaction, with no table ownership needed · **Applied in:** 17.1 |
+| **2026-10-18** The audit log page: search, filters, an account's events by ID, a page per event · **Applied in:** 17.3 |
+| **2026-10-18** New events: `LOGOUT`, `ACCESS_DENIED`; a refused OTP on the PIN page is recorded · **Applied in:** 17.4 |
+| **2026-10-18** Reveal events record whether a step-up confirmed them · **Applied in:** 17.5 |
+| **2026-10-18** The journal copy is apart from the application's log (`yk-portal-audit`, authpriv), at any log level, from the commands too · **Applied in:** 17.6 |
+| **2026-10-18** A temporary password typed as the username isn't named in the audit log · **Applied in:** 17.7 |
+| **2026-10-19** A PIN typed as the username is named if it is a valid username: unknown usernames tried must be visible · **Applied in:** 17.7 |
+| **2026-10-19** PostgreSQL: one dedicated role that owns the database and has no other privileges; UTF-8 with the C.UTF-8 locale; connections kept for 60 seconds, no pool · **Applied in:** 18.2 |
+| **2026-10-19** Both backends list in code-point order and search ignoring the case of every letter; audit details stored with their characters; lengths checked before writing · **Applied in:** 18.3 |
+| **2026-10-19** Changes at the same moment end as on SQLite: the admin role's row and the account's row are locked first, a value taken meanwhile is "taken", settings changes take turns · **Applied in:** 18.4 |
+| **2026-10-19** Tests check that the migrations build the models' schema on each backend, and undo and redo · **Applied in:** 18.5 |
+| **2026-10-19** `database-status` command; `migrate` is spec §36's `database-migrate` · **Applied in:** 18.6 |
+| **2026-10-19** Backups: every table but the sessions, read in one snapshot while yk-portal runs, as JSON Lines in AES-256-GCM segments behind a header anyone can read · **Applied in:** 19.2, 19.3 |
+| **2026-10-19** `database-export` and `database-import` are `backup-create` and `backup-restore`: no unencrypted export; a backup moves a database between backends · **Applied in:** 19.1 |
+| **2026-10-19** A backup restores only with the same schema and master key; `backup-verify` checks everything a restore checks · **Applied in:** 19.4, 19.5 |
+| **2026-10-19** A restore needs `--replace` for a database with data and `restore` typed (or `--no-input`), and runs in one transaction · **Applied in:** 19.6 |
+| **2026-10-19** A restore never moves OTP counters back, keeps the audit events, and ends every session · **Applied in:** 19.7 |
+| **2026-10-19** psycopg's C implementation is an optional build for PostgreSQL installations (`--postgresql-c`), not a requirement or a bundled binary · **Applied in:** 20.6 |
+| **2026-10-19** A lab: yk-portal in a Docker container, published on the host's 127.0.0.1, reached from the Internet only through the host's nginx, taken down when not in use · **Applied in:** 20.11 |
+| **2026-10-19** yk-portal can be published under a path of a site, such as `https://www.example.com/yk/`, as the user's lab is · **Applied in:** 20.2 |
+| **2026-10-19** `yk-portal serve` runs gunicorn from the configuration file, workers configurable (4), the application loaded before the workers, ready reported to systemd, no access log · **Applied in:** 20.1 |
+| **2026-10-19** `X-Forwarded-Proto` is believed only from the trusted proxies; plain HTTP is redirected to `public_base_url`; HSTS for a year on a host name of its own, with the names under it, not preloaded · **Applied in:** 20.3 |
+| **2026-10-19** Failed sign-ins are limited per address (10 in 15 minutes, settings), counted from the audit log; a waiting address isn't checked, so it can't lock accounts · **Applied in:** 20.4 |
+| **2026-10-19** No page is cached; static files for a minute; requests over 256 KiB and file uploads are refused · **Applied in:** 20.5 |
+| **2026-10-19** `/health/live` and `/health/ready` (database, migrations, master key), answered before the host name is checked · **Applied in:** 20.7 |
+| **2026-10-19** Installed by `deploy/install` into a new `/opt/yk-portal/releases/VERSION-TIME` each time, with `current` pointing at the one in use; a sandboxed systemd unit that gives up after 5 failed starts in 2 minutes; every command's files at umask 077 · **Applied in:** 20.9 |
+| **2026-10-19** Under a path: no HSTS header (the site's policy), and a CSRF cookie name of yk-portal's own (`yk_csrftoken`) · **Applied in:** 20.2 |
+| **2026-10-19** The first release is 1.0.0, a Debian package for Ubuntu 26.04 LTS installed in `/opt/yk-portal` · **Applied in:** 21.1, 21.2 |
+| **2026-10-19** A package upgrade stops the service and backs the database up with the old version first (no backup, no upgrade), then migrates and starts the service again · **Applied in:** 21.4 |
+| **2026-10-19** Releases are built and published by GitHub Actions from a tag, with `SHA256SUMS` and a signed build provenance attestation · **Applied in:** 21.6 |
+| **2026-10-19** `deploy/install` stays, for installing from source; the two refuse to go over each other · **Applied in:** 21.2 |
+| **2026-10-19** The package: amd64 only; psycopg's C implementation always included; a purge keeps the master key, the database and the backups; no apt repository yet · **Applied in:** 21.3, 21.5 |
+| **2026-12-03** Django 6.1, the newest release, replaces the 5.2 LTS: every dependency moves to its newest release at each yk-portal release. It gives up 5.2's security fixes until April 2028 and needs PostgreSQL 15 or newer · **Applied in:** 10, 18.1 |
+| **2026-12-03** PostgreSQL is held at 18, Ubuntu 26.04's, in the tests, the release check and the lab, though 19 is released: Ubuntu 26.04 doesn't package 19 · **Applied in:** 18.1 |
+| **2026-12-20** PostgreSQL 19 replaces 18 in the tests, the release check and the lab (the `postgres:19` image in both): every project moves to 19, and the development machine runs 19 from PostgreSQL's own apt repository · **Applied in:** 18.1 |
+| **2026-12-21** uv 0.14.0 or newer, the version the build images and the deployment guide install (was 0.13.1) · **Applied in:** 10 |
+| **2026-12-21** The release workflow runs on each push to `main` too, without the release, in place of a dry run before the tag; the package build runs beside the checks; `scripts/check` runs the two test runs at the same time · **Applied in:** 18.7, 21.6 |
 
 ---
 
