@@ -57,7 +57,7 @@ header {
 }
 header .site { margin-right: auto; color: var(--text); font-weight: 600; text-decoration: none; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 78rem; margin: 0 auto; }
-main { max-width: 52rem; padding: 1rem 1rem 2rem; }
+main { min-width: 0; padding: 1rem 1rem 2rem; }
 /* The index: below the page on narrow screens, reached by the header's Contents link. */
 nav.index { order: 2; padding: 1rem; border-top: 1px solid var(--border); font-size: 0.875rem; }
 nav.index ul { list-style: none; margin: 0; padding: 0; }

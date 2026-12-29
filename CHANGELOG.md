@@ -6,6 +6,8 @@ release's notes from its section here.
 
 ## Unreleased
 
+- The documentation pages use the full width of their column. The text
+  stopped short of it.
 - An installation from source, and development, need uv 0.14.0 or newer;
   it was 0.13.1. The package needs no uv.
 - The release workflow also runs on each push to `main`, without the
